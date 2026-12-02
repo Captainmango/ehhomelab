@@ -26,7 +26,7 @@ spec:
       containers:
         - name: litellm
           securityContext: {}
-          image: "ghcr.io/berriai/litellm-database:v1.92.1"
+          image: "ghcr.io/berriai/litellm-database:lts"
           imagePullPolicy: IfNotPresent
           env:
             - name: HOST
