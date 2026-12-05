@@ -19,7 +19,7 @@ spec:
         keyPath: "~/.ssh/homelab"
   - role: worker 
     ssh:
-      address: 192.168.100.21
+      address: 192.168.203.21
       user: ubuntu
       port: 22
       keyPath: "~/.ssh/homelab"
@@ -29,7 +29,7 @@ spec:
         keyPath: "~/.ssh/homelab"
   - role: worker 
     ssh:
-      address: 192.168.100.22
+      address: 192.168.203.22
       user: ubuntu
       port: 22
       keyPath: "~/.ssh/homelab"
