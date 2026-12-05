@@ -9,7 +9,7 @@ spec:
   hosts:
   - role: controller
     ssh:
-      address: 192.168.100.11
+      address: 192.168.203.11
       user: ubuntu
       port: 22
       keyPath: "~/.ssh/homelab"
