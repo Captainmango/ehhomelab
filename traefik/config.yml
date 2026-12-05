@@ -41,21 +41,21 @@ tcp:
     k0s-control-plane:
       loadBalancer:
         servers:
-        - address: "192.168.203.11:6443" # ctrl-1
+        - address: "192.168.100.11:6443" # ctrl-1
     k0s-api:
       loadBalancer:
         servers:
-        - address: "192.168.203.11:9443" # ctrl-1
+        - address: "192.168.100.11:9443" # ctrl-1
 
     konnectivity:
       loadBalancer:
         servers:
-        - address: "192.168.203.11:8132" # ctrl-1
+        - address: "192.168.100.11:8132" # ctrl-1
 
     etcd:
       loadBalancer:
         servers:
-        - address: "192.168.203.11:2380" # ctrl-1
+        - address: "192.168.100.11:2380" # ctrl-1
 http:
   routers:
 

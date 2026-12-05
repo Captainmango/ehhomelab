@@ -6,38 +6,64 @@ metadata:
 spec:
   k0s:
     version: v1.36.5+k0s.0
+    config:
+      apiVersion: k0s.k0sproject.io/v1beta1
+      kind: ClusterConfig
+      metadata:
+        name: k0s-cluster-config
+      spec:
+        api:
+          address: 192.168.100.11
+          externalAddress: 192.168.1.162
+          sans:
+            - 192.168.100.1
+            - 192.168.100.2
+            - 192.168.100.11
+            - 192.168.1.162
+            - 127.0.0.1
+        extensions:
+          helm:
+            repositories:
+              - name: traefik
+                url: https://traefik.github.io/charts
+            charts:
+              - name: traefik
+                chartname: traefik/traefik
+                version: "37.2.0"
+                namespace: kube-system
+        telemetry:
+          enabled: false
   hosts:
-  - role: controller
-    ssh:
-      address: 192.168.203.11
-      user: ubuntu
-      port: 22
-      keyPath: "~/.ssh/homelab"
-      bastion:
-        address: 192.168.1.162
+    - role: controller
+      ssh:
+        address: 192.168.100.11
         user: ubuntu
+        port: 22
         keyPath: "~/.ssh/homelab"
-  - role: worker 
-    ssh:
-      address: 192.168.203.21
-      user: ubuntu
-      port: 22
-      keyPath: "~/.ssh/homelab"
-      bastion:
-        address: 192.168.1.162
+        bastion:
+          address: 192.168.1.162
+          user: ubuntu
+          keyPath: "~/.ssh/homelab"
+    - role: worker
+      ssh:
+        address: 192.168.100.21
         user: ubuntu
+        port: 22
         keyPath: "~/.ssh/homelab"
-  - role: worker 
-    ssh:
-      address: 192.168.203.22
-      user: ubuntu
-      port: 22
-      keyPath: "~/.ssh/homelab"
-      bastion:
-        address: 192.168.1.162
+        bastion:
+          address: 192.168.1.162
+          user: ubuntu
+          keyPath: "~/.ssh/homelab"
+    - role: worker
+      ssh:
+        address: 192.168.100.22
         user: ubuntu
+        port: 22
         keyPath: "~/.ssh/homelab"
-        
+        bastion:
+          address: 192.168.1.162
+          user: ubuntu
+          keyPath: "~/.ssh/homelab"
   options:
     wait:
       enabled: true
@@ -59,4 +85,3 @@ spec:
       taint: k0sctl.k0sproject.io/evict=true
       effect: NoExecute
       controllerWorkers: false
-
